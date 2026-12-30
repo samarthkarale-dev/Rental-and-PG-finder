@@ -29,12 +29,12 @@ Status legend: `[x]` Done | `[~]` In Progress | `[ ]` Pending
 - [ ] Run `npm install` in both `server/` & `client/` and test end-to-end (needs Node.js & MySQL)
 
 ## Phase 4: Search & Filters
-- [ ] Implement filtered, sorted, paginated `GET /api/listings`
-- [ ] Implement `GET /api/listings/:id` with optional auth for owner phone
-- [ ] Build Home page leading with search bar and listings grid
-- [ ] Build responsive FilterSidebar (all 9 filters)
-- [ ] Build Listing Details page with gallery and login-gated phone number
-- [ ] Run and test end-to-end
+- [x] Implement filtered, sorted, paginated `GET /api/listings`
+- [x] Implement `GET /api/listings/:id` with optional auth for owner phone
+- [x] Build Home page leading with search bar and listings grid
+- [x] Build responsive FilterSidebar (all 9 filters)
+- [x] Build Listing Details page with gallery and login-gated phone number
+- [ ] Run and test end-to-end (needs Node.js & MySQL)
 
 ## Phase 5: Saved Listings, Enquiries, Reviews & Reports
 - [ ] Implement Saved Listings API and Tenant Saved page

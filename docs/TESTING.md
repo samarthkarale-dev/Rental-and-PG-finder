@@ -31,13 +31,13 @@ Actual results will be filled in strictly after executing each test against the 
 | T-13 | Upload valid JPG/PNG/WebP image under 5 MB | `201 Created`, file saved in `server/uploads/` | Untested (Node.js & MySQL not installed) |
 | T-14 | Upload invalid file type (e.g., `.txt` or `.exe`) | `400 Bad Request`, rejected by Multer | Untested (Node.js & MySQL not installed) |
 
-## Phase 4–6: Search, Interactions & Admin (Planned)
+## Phase 4–6: Search, Interactions & Admin (Code Partial, Runtime Pending)
 
 | ID | Test Case | Expected Result | Actual Result |
 | -- | --------- | --------------- | ------------- |
-| T-15 | Guest views listing details | Owner phone is hidden (`null`) | Untested |
-| T-16 | Logged-in tenant views listing details | Owner phone is visible | Untested |
-| T-17 | Search returns only approved listings | Pending/rejected listings excluded | Untested |
+| T-15 | Guest views listing details | Owner phone is hidden (`null`) | Untested (Node.js & MySQL not installed) |
+| T-16 | Logged-in tenant views listing details | Owner phone is visible | Untested (Node.js & MySQL not installed) |
+| T-17 | Search returns only approved listings | Pending/rejected listings excluded | Untested (Node.js & MySQL not installed) |
 | T-18 | Tenant saves and unsaves listing | Appears in `/saved` and removes cleanly | Untested |
 | T-19 | Tenant sends enquiry, owner replies | Reply visible to tenant | Untested |
 | T-20 | Admin approves pending listing | Listing becomes visible in public search | Untested |

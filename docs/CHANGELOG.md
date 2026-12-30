@@ -2,6 +2,12 @@
 
 All notable changes are recorded phase by phase.
 
+## Phase 4 — Search & Filters (2026-12-30)
+
+- Backend: added `searchApprovedListings` (all 9 filters, sorting, pagination) and `getPublicListingById` with `optionalAuth` so owner phone numbers are returned only to logged-in users.
+- Frontend: added `SearchBar`, `FilterSidebar` (collapsible on mobile), `ListingCard`, `ImageGallery`, full search-first `HomePage`, and `ListingDetailsPage` (`/listings/:id`).
+- Note: runtime testing pending Node.js and MySQL installation.
+
 ## Phase 3 — Listings & Image Upload (2026-12-30)
 
 - Backend: added `multer` to `server/package.json`, `upload.js` middleware (JPG/PNG/WebP, max 5 MB, max 5 photos per listing), `MulterError` handling in `errorHandler.js`.
