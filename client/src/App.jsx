@@ -11,6 +11,7 @@ import { ListingFormPage } from './pages/ListingFormPage';
 import { SavedListingsPage } from './pages/SavedListingsPage';
 import { EnquiriesPage } from './pages/EnquiriesPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 export function App() {
   return (
@@ -73,6 +74,7 @@ export function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
