@@ -28,10 +28,24 @@ export function Navbar() {
             Listings
           </NavLink>
 
+          {user?.role === 'tenant' && (
+            <>
+              <NavLink to="/saved" className={linkClass}>
+                Saved
+              </NavLink>
+              <NavLink to="/enquiries" className={linkClass}>
+                Enquiries
+              </NavLink>
+            </>
+          )}
+
           {user?.role === 'owner' && (
             <>
               <NavLink to="/owner/dashboard" className={linkClass}>
                 My Listings
+              </NavLink>
+              <NavLink to="/enquiries" className={linkClass}>
+                Enquiries
               </NavLink>
               <Link to="/owner/listings/new" className="btn btnPrimary">
                 <PlusSquare size={16} />

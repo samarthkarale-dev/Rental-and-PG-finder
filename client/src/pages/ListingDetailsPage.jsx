@@ -4,6 +4,8 @@ import { ArrowLeft, MapPin, Phone, Star, User } from 'lucide-react';
 import { fetchListingById } from '../services/listingService';
 import { formatDate, formatLabel, formatRupees } from '../utils/formatters';
 import { ImageGallery } from '../components/ImageGallery';
+import { ReviewsSection } from '../components/ReviewsSection';
+import { TenantActionsCard } from '../components/TenantActionsCard';
 import { StatusBadge } from '../components/StatusBadge';
 import { StateMessage } from '../components/StateMessage';
 import styles from './ListingDetailsPage.module.css';
@@ -113,6 +115,8 @@ export function ListingDetailsPage() {
               </div>
             </section>
           )}
+
+          <ReviewsSection listingId={listing.id} />
         </div>
 
         <aside>
@@ -153,6 +157,8 @@ export function ListingDetailsPage() {
               </p>
             )}
           </div>
+
+          <TenantActionsCard listingId={listing.id} />
         </aside>
       </div>
     </div>
