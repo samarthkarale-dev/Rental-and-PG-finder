@@ -10,16 +10,16 @@ Actual results will be filled in strictly after executing each test against the 
 | T-02 | Import `database/schema.sql` into MySQL | Creates `rental_pg_finder` with 9 tables and no errors | Untested (MySQL not available in current shell) |
 | T-03 | Import `database/seed.sql` into MySQL | Inserts amenities, 5 users, 10 listings, and sample related records | Untested (MySQL not available in current shell) |
 
-## Phase 2: Authentication (Planned)
+## Phase 2: Authentication (Code Complete, Runtime Pending)
 
 | ID | Test Case | Expected Result | Actual Result |
 | -- | --------- | --------------- | ------------- |
-| T-04 | Register new tenant with valid data | `201 Created`, password hashed in DB | Untested |
-| T-05 | Register with duplicate email | `409 Conflict` | Untested |
-| T-06 | Register with `role: "admin"` | `400 Bad Request` | Untested |
-| T-07 | Login with valid credentials | `200 OK` with JWT and user object | Untested |
-| T-08 | Login with wrong password | `401 Unauthorized` | Untested |
-| T-09 | Access `/api/auth/me` without token | `401 Unauthorized` | Untested |
+| T-04 | Register new tenant with valid data | `201 Created`, password hashed in DB | Untested (Node.js & MySQL not installed) |
+| T-05 | Register with duplicate email | `409 Conflict` | Untested (Node.js & MySQL not installed) |
+| T-06 | Register with `role: "admin"` | `400 Bad Request` | Untested (Node.js & MySQL not installed) |
+| T-07 | Login with valid credentials | `200 OK` with JWT and user object | Untested (Node.js & MySQL not installed) |
+| T-08 | Login with wrong password | `401 Unauthorized` | Untested (Node.js & MySQL not installed) |
+| T-09 | Access `/api/auth/me` without token | `401 Unauthorized` | Untested (Node.js & MySQL not installed) |
 
 ## Phase 3: Listings & Uploads (Planned)
 

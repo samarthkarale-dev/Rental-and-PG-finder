@@ -9,16 +9,16 @@ Status legend: `[x]` Done | `[~]` In Progress | `[ ]` Pending
 - [x] Create all documentation files under `docs/`
 - [x] Create `database/schema.sql`
 - [x] Create `database/seed.sql`
-- [ ] User review and approval to commit Phase 1
+- [x] User review and commit/push Phase 1
 
 ## Phase 2: Backend Setup & Authentication
-- [ ] Initialize `server/package.json` and install dependencies
-- [ ] Add `server/.env.example` and config module
-- [ ] Add MySQL connection pool (`server/src/config/db.js`)
-- [ ] Add central error handler and auth/role middleware
-- [ ] Implement `register`, `login`, and `me` endpoints with validators
-- [ ] Generate real `bcrypt` password hashes in `database/seed.sql`
-- [ ] Run backend and test all auth routes
+- [x] Initialize `server/package.json` with required dependencies
+- [x] Add `server/.env.example` and config module
+- [x] Add MySQL connection pool (`server/src/config/db.js`)
+- [x] Add central error handler and auth/role middleware
+- [x] Implement `register`, `login`, and `me` endpoints with validators
+- [x] Add `hash-password` helper script (`server/src/utils/hashPassword.js`)
+- [ ] Run `npm install`, generate `bcrypt` seed hashes, and test auth routes (needs Node.js & MySQL)
 
 ## Phase 3: Listings & Image Upload
 - [ ] Configure Multer upload middleware (type, size, safe filenames)
