@@ -1,0 +1,52 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { MainLayout } from './layouts/MainLayout';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import { HomePage } from './pages/HomePage';
+import { LoginPage } from './pages/LoginPage';
+import { RegisterPage } from './pages/RegisterPage';
+import { OwnerDashboardPage } from './pages/OwnerDashboardPage';
+import { ListingFormPage } from './pages/ListingFormPage';
+
+export function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+
+            <Route
+              path="/owner/dashboard"
+              element={
+                <ProtectedRoute allowedRoles={['owner']}>
+                  <OwnerDashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/owner/listings/new"
+              element={
+                <ProtectedRoute allowedRoles={['owner']}>
+                  <ListingFormPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/owner/listings/:id/edit"
+              element={
+                <ProtectedRoute allowedRoles={['owner']}>
+                  <ListingFormPage />
+                </ProtectedRoute>
+              }
+            />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
+
+export default App;
