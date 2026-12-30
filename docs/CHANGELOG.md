@@ -2,6 +2,13 @@
 
 All notable changes are recorded phase by phase.
 
+## Environment & Build Verification (2026-12-30)
+
+- Installed Node.js LTS (`v26.15.1`), `npm` (`11.21.3`), and MySQL Server `8.4.9`.
+- Installed `server/` (199 packages) and `client/` (70 packages) dependencies and added `package-lock.json` files.
+- Verified backend app loads (`SERVER_LOAD_OK`), `bcrypt` works (`BCRYPT_OK`), and frontend builds cleanly (`vite build`, 1631 modules, 3.72s).
+- Updated `docs/TESTING.md` with actual build/load results. Live DB/API tests remain pending initial MySQL configurator setup.
+
 ## Phase 7 — Testing, UI Polish & Final Documentation (2026-12-30)
 
 - Added `NotFoundPage` catch-all route (`*`) so invalid URLs render a helpful message.

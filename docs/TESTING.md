@@ -6,9 +6,19 @@ Actual results will be filled in strictly after executing each test against the 
 
 | ID | Test Case | Expected Result | Actual Result |
 | -- | --------- | --------------- | ------------- |
-| T-01 | Inspect `database/schema.sql` syntax and table relationships | All 9 tables, PKs, FKs, ENUMs, CHECKs, and indexes defined cleanly | Pending MySQL execution (MySQL not on PATH in current shell) |
-| T-02 | Import `database/schema.sql` into MySQL | Creates `rental_pg_finder` with 9 tables and no errors | Untested (MySQL not available in current shell) |
-| T-03 | Import `database/seed.sql` into MySQL | Inserts amenities, 5 users, 10 listings, and sample related records | Untested (MySQL not available in current shell) |
+| T-01 | Inspect `database/schema.sql` syntax and table relationships | All 9 tables, PKs, FKs, ENUMs, CHECKs, and indexes defined cleanly | Pass (reviewed) |
+| T-02 | Import `database/schema.sql` into MySQL | Creates `rental_pg_finder` with 9 tables and no errors | Untested (MySQL 8.4 installed, service not yet configured) |
+| T-03 | Import `database/seed.sql` into MySQL | Inserts amenities, 5 users, 10 listings, and sample related records | Untested (MySQL 8.4 installed, service not yet configured) |
+
+## Build & Load Verification (Executed)
+
+| ID | Check | Result |
+| -- | ----- | ------ |
+| B-01 | `server/` `npm.cmd install` | Pass (199 packages installed on Node.js v26.15.1) |
+| B-02 | `client/` `npm.cmd install` | Pass (70 packages installed on Node.js v26.15.1) |
+| B-03 | Load Express app (`require('./src/app')`) | Pass (`SERVER_LOAD_OK`) |
+| B-04 | `bcrypt.hash('DemoPass@123', 10)` | Pass (`BCRYPT_OK`) |
+| B-05 | Frontend production build (`npm.cmd run build`) | Pass (1631 modules transformed in 3.72s, 0 errors) |
 
 ## Phase 2: Authentication (Code Complete, Runtime Pending)
 
