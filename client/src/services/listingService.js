@@ -1,5 +1,20 @@
 import { apiRequest } from './api';
 
+export function fetchPublicListings(params = {}) {
+  const query = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      query.set(key, String(value));
+    }
+  });
+  const qs = query.toString();
+  return apiRequest(`/listings${qs ? `?${qs}` : ''}`);
+}
+
+export function fetchListingById(id) {
+  return apiRequest(`/listings/${id}`);
+}
+
 export function fetchAmenities() {
   return apiRequest('/listings/amenities');
 }
