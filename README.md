@@ -72,7 +72,7 @@ mysql -u root -p rental_pg_finder < database/seed.sql
 
 You can also import `database/schema.sql` and `database/seed.sql` using phpMyAdmin or MySQL Workbench.
 
-### 2. Backend Setup (Available from Phase 2)
+### 2. Backend Setup
 
 ```bash
 cd server
@@ -82,9 +82,9 @@ npm install
 npm run dev
 ```
 
-The API server runs at `http://localhost:5000`.
+On Windows PowerShell, use `copy .env.example .env`. The API server runs at `http://localhost:5000`.
 
-### 3. Frontend Setup (Available from Phase 3)
+### 3. Frontend Setup
 
 ```bash
 cd client
@@ -92,11 +92,17 @@ npm install
 npm run dev
 ```
 
-The frontend runs at `http://localhost:5173`.
+The frontend runs at `http://localhost:5173` and proxies `/api` and `/uploads` requests to `http://localhost:5000`.
 
 ## Demo Logins (Seed Data)
 
-Seed accounts are for **local testing and viva demonstration only**. Password hashes in `database/seed.sql` will be generated with `bcrypt` and updated in Phase 2 when Node.js is available.
+Seed accounts are for **local testing and viva demonstration only**. Before logging in with seeded accounts, generate real `bcrypt` hashes inside `server/`:
+
+```bash
+npm run hash-password -- YourDemoPassword123
+```
+
+Paste the generated hash into `password_hash` inside `database/seed.sql` and re-import `database/seed.sql` (or run an `UPDATE users SET password_hash = '...'` query).
 
 | Role   | Email                   | Intended Test Password |
 | ------ | ----------------------- | ---------------------- |

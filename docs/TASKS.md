@@ -49,6 +49,6 @@ Status legend: `[x]` Done | `[~]` In Progress | `[ ]` Pending
 - [ ] Run and test end-to-end (needs Node.js & MySQL)
 
 ## Phase 7: Testing, UI Polish & Final Documentation
-- [ ] Run full test checklist in `docs/TESTING.md` and record actual results
-- [ ] Mobile responsiveness and keyboard accessibility pass
-- [ ] Final review of `README.md`, `docs/VIVA_NOTES.md`, and `docs/CHANGELOG.md`
+- [x] Add 404 fallback route (`NotFoundPage`)
+- [x] Final review of `README.md`, `docs/TESTING.md`, `docs/VIVA_NOTES.md`, and `docs/CHANGELOG.md`
+- [ ] Execute live test checklist in `docs/TESTING.md` after installing Node.js and MySQL locally

@@ -38,7 +38,7 @@ Actual results will be filled in strictly after executing each test against the 
 | T-15 | Guest views listing details | Owner phone is hidden (`null`) | Untested (Node.js & MySQL not installed) |
 | T-16 | Logged-in tenant views listing details | Owner phone is visible | Untested (Node.js & MySQL not installed) |
 | T-17 | Search returns only approved listings | Pending/rejected listings excluded | Untested (Node.js & MySQL not installed) |
-| T-18 | Tenant saves and unsaves listing | Appears in `/saved` and removes cleanly | Untested |
-| T-19 | Tenant sends enquiry, owner replies | Reply visible to tenant | Untested |
-| T-20 | Admin approves pending listing | Listing becomes visible in public search | Untested |
-| T-21 | Admin disables user | User can no longer log in | Untested |
+| T-18 | Tenant saves and unsaves listing | Appears in `/saved` and removes cleanly | Untested (Node.js & MySQL not installed) |
+| T-19 | Tenant sends enquiry, owner replies | Reply visible to tenant | Untested (Node.js & MySQL not installed) |
+| T-20 | Admin approves pending listing | Listing becomes visible in public search | Untested (Node.js & MySQL not installed) |
+| T-21 | Admin disables user | User can no longer log in | Untested (Node.js & MySQL not installed) |

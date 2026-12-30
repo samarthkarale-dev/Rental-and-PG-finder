@@ -2,6 +2,12 @@
 
 All notable changes are recorded phase by phase.
 
+## Phase 7 — Testing, UI Polish & Final Documentation (2026-12-30)
+
+- Added `NotFoundPage` catch-all route (`*`) so invalid URLs render a helpful message.
+- Updated `README.md` with final setup, Vite proxy note, and `hash-password` instructions for `database/seed.sql`.
+- Updated `docs/TASKS.md` and `docs/TESTING.md` clearly marking runtime checks as pending local Node.js/MySQL installation.
+
 ## Phase 6 — Admin Panel (2026-12-30)
 
 - Backend: added `adminModel.js`, `adminController.js`, and `adminRoutes.js` mounted at `/api/admin` (admin-only stats, listing approval/rejection, user enable/disable with self-protection, report review/dismissal).
