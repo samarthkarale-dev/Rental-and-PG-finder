@@ -44,9 +44,9 @@ Status legend: `[x]` Done | `[~]` In Progress | `[ ]` Pending
 - [ ] Run and test end-to-end (needs Node.js & MySQL)
 
 ## Phase 6: Admin Panel
-- [ ] Implement Admin APIs (stats, listings approval, users toggle, reports)
-- [ ] Build Admin Dashboard with tabs for Listings, Users, and Reports
-- [ ] Run and test end-to-end
+- [x] Implement Admin APIs (stats, listings approval, users toggle, reports)
+- [x] Build Admin Dashboard with tabs for Listings, Users, and Reports
+- [ ] Run and test end-to-end (needs Node.js & MySQL)
 
 ## Phase 7: Testing, UI Polish & Final Documentation
 - [ ] Run full test checklist in `docs/TESTING.md` and record actual results

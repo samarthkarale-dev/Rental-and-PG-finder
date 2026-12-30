@@ -2,6 +2,12 @@
 
 All notable changes are recorded phase by phase.
 
+## Phase 6 — Admin Panel (2026-12-30)
+
+- Backend: added `adminModel.js`, `adminController.js`, and `adminRoutes.js` mounted at `/api/admin` (admin-only stats, listing approval/rejection, user enable/disable with self-protection, report review/dismissal).
+- Frontend: added `adminService.js` and `AdminDashboardPage` (`/admin`), updated `Navbar`, `App` routes, and `LoginPage` redirect.
+- Note: runtime testing pending Node.js and MySQL installation.
+
 ## Phase 5 — Saved Listings, Enquiries, Reviews & Reports (2026-12-30)
 
 - Backend: added `/api/saved`, `/api/enquiries`, `/api/reviews`, `/api/listings/:id/reviews`, and `/api/reports` with full role and ownership checks.
