@@ -21,15 +21,15 @@ Actual results will be filled in strictly after executing each test against the 
 | T-08 | Login with wrong password | `401 Unauthorized` | Untested (Node.js & MySQL not installed) |
 | T-09 | Access `/api/auth/me` without token | `401 Unauthorized` | Untested (Node.js & MySQL not installed) |
 
-## Phase 3: Listings & Uploads (Planned)
+## Phase 3: Listings & Uploads (Code Complete, Runtime Pending)
 
 | ID | Test Case | Expected Result | Actual Result |
 | -- | --------- | --------------- | ------------- |
-| T-10 | Owner creates listing | `201 Created` with `approval_status = 'pending'` | Untested |
-| T-11 | Tenant tries to create listing | `403 Forbidden` | Untested |
-| T-12 | Owner tries to edit another owner's listing | `403 Forbidden` | Untested |
-| T-13 | Upload valid JPG/PNG/WebP image under 5 MB | `201 Created`, file saved in `server/uploads/` | Untested |
-| T-14 | Upload invalid file type (e.g., `.txt` or `.exe`) | `400 Bad Request`, rejected by Multer | Untested |
+| T-10 | Owner creates listing | `201 Created` with `approval_status = 'pending'` | Untested (Node.js & MySQL not installed) |
+| T-11 | Tenant tries to create listing | `403 Forbidden` | Untested (Node.js & MySQL not installed) |
+| T-12 | Owner tries to edit another owner's listing | `403 Forbidden` | Untested (Node.js & MySQL not installed) |
+| T-13 | Upload valid JPG/PNG/WebP image under 5 MB | `201 Created`, file saved in `server/uploads/` | Untested (Node.js & MySQL not installed) |
+| T-14 | Upload invalid file type (e.g., `.txt` or `.exe`) | `400 Bad Request`, rejected by Multer | Untested (Node.js & MySQL not installed) |
 
 ## Phase 4–6: Search, Interactions & Admin (Planned)
 

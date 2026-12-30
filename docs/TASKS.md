@@ -21,12 +21,12 @@ Status legend: `[x]` Done | `[~]` In Progress | `[ ]` Pending
 - [ ] Run `npm install`, generate `bcrypt` seed hashes, and test auth routes (needs Node.js & MySQL)
 
 ## Phase 3: Listings & Image Upload
-- [ ] Configure Multer upload middleware (type, size, safe filenames)
-- [ ] Implement Owner CRUD API for listings and images
-- [ ] Initialize `client/` with Vite, React Router, CSS tokens, and `lucide-react`
-- [ ] Build shared layout, AuthContext, Login/Register pages
-- [ ] Build Owner Dashboard and Listing Form (create/edit/delete/photos)
-- [ ] Run and test end-to-end
+- [x] Configure Multer upload middleware (type, size, safe filenames)
+- [x] Implement Owner CRUD API for listings and images
+- [x] Initialize `client/` with Vite, React Router, CSS tokens, and `lucide-react`
+- [x] Build shared layout, AuthContext, Login/Register pages
+- [x] Build Owner Dashboard and Listing Form (create/edit/delete/photos)
+- [ ] Run `npm install` in both `server/` & `client/` and test end-to-end (needs Node.js & MySQL)
 
 ## Phase 4: Search & Filters
 - [ ] Implement filtered, sorted, paginated `GET /api/listings`

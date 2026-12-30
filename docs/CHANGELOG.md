@@ -2,6 +2,14 @@
 
 All notable changes are recorded phase by phase.
 
+## Phase 3 — Listings & Image Upload (2026-12-30)
+
+- Backend: added `multer` to `server/package.json`, `upload.js` middleware (JPG/PNG/WebP, max 5 MB, max 5 photos per listing), `MulterError` handling in `errorHandler.js`.
+- Backend: added `listingValidator.js`, `listingModel.js`, `listingController.js`, and `listingRoutes.js` mounted at `/api/listings` (amenities, owner CRUD, ownership checks, image upload/delete).
+- Frontend: initialized `client/` with Vite, React 18, React Router 6, CSS Modules, design tokens (`variables.css`, `global.css`), `lucide-react`, and dev proxy to `http://localhost:5000`.
+- Frontend: added `AuthContext`, API service layer, `Navbar`, `Footer`, `MainLayout`, `ProtectedRoute`, `StateMessage`, `StatusBadge`, `LoginPage`, `RegisterPage`, `OwnerDashboardPage`, and `ListingFormPage`.
+- Note: runtime testing pending Node.js and MySQL installation.
+
 ## Phase 2 — Backend Setup & Authentication (2026-12-30)
 
 - Added `server/package.json` (`express`, `mysql2`, `bcrypt`, `jsonwebtoken`, `cors`, `dotenv`, dev-only `nodemon`) and `server/.env.example`.
