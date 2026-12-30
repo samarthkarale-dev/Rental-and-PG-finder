@@ -1,5 +1,6 @@
 const express = require('express');
 const listingController = require('../controllers/listingController');
+const reviewController = require('../controllers/reviewController');
 const { requireAuth, optionalAuth } = require('../middleware/auth');
 const requireRole = require('../middleware/role');
 const { uploadListingImages } = require('../middleware/upload');
@@ -16,6 +17,10 @@ router.get('/owner/:id', requireAuth, requireRole('owner'), listingController.ge
 
 // Public listing detail (optionalAuth hides owner phone from guests)
 router.get('/:id', optionalAuth, listingController.getPublicListingById);
+
+// Listing reviews
+router.get('/:id/reviews', reviewController.getByListing);
+router.post('/:id/reviews', requireAuth, requireRole('tenant'), reviewController.create);
 router.post('/', requireAuth, requireRole('owner'), listingController.createListing);
 router.put('/:id', requireAuth, requireRole('owner'), listingController.updateListing);
 router.delete('/:id', requireAuth, requireRole('owner'), listingController.deleteListing);
