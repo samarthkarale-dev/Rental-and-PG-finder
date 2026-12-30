@@ -54,6 +54,12 @@ export function Navbar() {
             </>
           )}
 
+          {user?.role === 'admin' && (
+            <NavLink to="/admin" className={linkClass}>
+              Admin Panel
+            </NavLink>
+          )}
+
           {!user ? (
             <>
               <NavLink to="/login" className={linkClass}>

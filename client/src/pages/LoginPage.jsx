@@ -18,9 +18,13 @@ export function LoginPage() {
 
     try {
       const user = await login(form);
-      const target =
-        location.state?.from || (user.role === 'owner' ? '/owner/dashboard' : '/');
-      navigate(target, { replace: true });
+      const defaultTarget =
+        user.role === 'admin'
+          ? '/admin'
+          : user.role === 'owner'
+            ? '/owner/dashboard'
+            : '/';
+      navigate(location.state?.from || defaultTarget, { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {

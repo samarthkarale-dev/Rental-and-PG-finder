@@ -10,6 +10,7 @@ import { OwnerDashboardPage } from './pages/OwnerDashboardPage';
 import { ListingFormPage } from './pages/ListingFormPage';
 import { SavedListingsPage } from './pages/SavedListingsPage';
 import { EnquiriesPage } from './pages/EnquiriesPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
 
 export function App() {
   return (
@@ -60,6 +61,15 @@ export function App() {
               element={
                 <ProtectedRoute allowedRoles={['owner']}>
                   <ListingFormPage />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <AdminDashboardPage />
                 </ProtectedRoute>
               }
             />
