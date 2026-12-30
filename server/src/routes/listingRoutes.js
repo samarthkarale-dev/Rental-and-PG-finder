@@ -1,17 +1,21 @@
 const express = require('express');
 const listingController = require('../controllers/listingController');
-const { requireAuth } = require('../middleware/auth');
+const { requireAuth, optionalAuth } = require('../middleware/auth');
 const requireRole = require('../middleware/role');
 const { uploadListingImages } = require('../middleware/upload');
 
 const router = express.Router();
 
-// Public reference list
+// Public search & reference list
+router.get('/', listingController.getPublicListings);
 router.get('/amenities', listingController.getAmenities);
 
-// Owner listing management
+// Owner listing management (must stay before /:id so "owner" isn't treated as an ID)
 router.get('/owner/mine', requireAuth, requireRole('owner'), listingController.getMyListings);
 router.get('/owner/:id', requireAuth, requireRole('owner'), listingController.getOwnerListingById);
+
+// Public listing detail (optionalAuth hides owner phone from guests)
+router.get('/:id', optionalAuth, listingController.getPublicListingById);
 router.post('/', requireAuth, requireRole('owner'), listingController.createListing);
 router.put('/:id', requireAuth, requireRole('owner'), listingController.updateListing);
 router.delete('/:id', requireAuth, requireRole('owner'), listingController.deleteListing);

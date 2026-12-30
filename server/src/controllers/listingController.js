@@ -28,6 +28,76 @@ function parsePositiveId(value, label = 'ID') {
   return id;
 }
 
+function parseOptionalInt(value) {
+  if (value === undefined || value === null || value === '') return null;
+  const num = Number(value);
+  return Number.isInteger(num) && num >= 0 ? num : null;
+}
+
+async function getPublicListings(req, res, next) {
+  try {
+    const q = req.query;
+    const page = Math.max(1, parseOptionalInt(q.page) || 1);
+    const limit = Math.min(24, Math.max(1, parseOptionalInt(q.limit) || 9));
+    const amenityIds = typeof q.amenities === 'string' && q.amenities.trim()
+      ? q.amenities
+          .split(',')
+          .map(Number)
+          .filter((id) => Number.isInteger(id) && id > 0)
+      : [];
+
+    const result = await listingModel.searchApprovedListings({
+      city: typeof q.city === 'string' ? q.city.trim() : '',
+      locality: typeof q.locality === 'string' ? q.locality.trim() : '',
+      minRent: parseOptionalInt(q.minRent),
+      maxRent: parseOptionalInt(q.maxRent),
+      propertyType: typeof q.propertyType === 'string' ? q.propertyType.trim() : '',
+      sharingType: typeof q.sharingType === 'string' ? q.sharingType.trim() : '',
+      genderPreference: typeof q.genderPreference === 'string' ? q.genderPreference.trim() : '',
+      furnishing: typeof q.furnishing === 'string' ? q.furnishing.trim() : '',
+      foodAvailable: typeof q.foodAvailable === 'string' ? q.foodAvailable.trim() : '',
+      amenityIds,
+      sort: typeof q.sort === 'string' ? q.sort.trim() : 'newest',
+      page,
+      limit,
+    });
+
+    res.status(200).json(result);
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function getPublicListingById(req, res, next) {
+  try {
+    const id = parsePositiveId(req.params.id, 'listing ID');
+    const listing = await listingModel.findById(id);
+    if (!listing) {
+      throw new AppError(404, 'Listing not found.');
+    }
+
+    const canViewUnapproved =
+      req.user && (req.user.role === 'admin' || req.user.id === listing.owner_id);
+    if (listing.approval_status !== 'approved' && !canViewUnapproved) {
+      throw new AppError(404, 'Listing not found.');
+    }
+
+    // Only expose the owner's phone number to logged-in users.
+    const { owner_name, owner_phone, ...rest } = listing;
+    res.status(200).json({
+      listing: {
+        ...rest,
+        owner: {
+          name: owner_name,
+          phone: req.user ? owner_phone : null,
+        },
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
 async function getAmenities(_req, res, next) {
   try {
     const amenities = await listingModel.getAllAmenities();
@@ -180,6 +250,8 @@ async function deleteImage(req, res, next) {
 }
 
 module.exports = {
+  getPublicListings,
+  getPublicListingById,
   getAmenities,
   getMyListings,
   getOwnerListingById,

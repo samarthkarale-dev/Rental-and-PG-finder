@@ -62,16 +62,130 @@ async function attachDetails(rows) {
 
 async function findById(id) {
   const [rows] = await pool.execute(
-    `SELECT l.*, u.full_name AS owner_name, u.phone AS owner_phone
+    `SELECT l.*, u.full_name AS owner_name, u.phone AS owner_phone,
+       ROUND(AVG(r.rating), 1) AS average_rating,
+       COUNT(DISTINCT r.id) AS review_count
      FROM listings l
      JOIN users u ON u.id = l.owner_id
+     LEFT JOIN reviews r ON r.listing_id = l.id
      WHERE l.id = ?
+     GROUP BY l.id, u.full_name, u.phone
      LIMIT 1`,
     [id]
   );
   if (rows.length === 0) return null;
   const enriched = await attachDetails(rows);
-  return enriched[0];
+  return {
+    ...enriched[0],
+    average_rating: enriched[0].average_rating ? Number(enriched[0].average_rating) : null,
+    review_count: Number(enriched[0].review_count || 0),
+  };
+}
+
+const SORT_MAP = {
+  newest: 'l.created_at DESC',
+  rent_asc: 'l.rent ASC, l.created_at DESC',
+  rent_desc: 'l.rent DESC, l.created_at DESC',
+};
+
+async function searchApprovedListings(filters = {}) {
+  const conditions = ["l.approval_status = 'approved'"];
+  const params = [];
+
+  if (filters.city) {
+    conditions.push('l.city LIKE ?');
+    params.push(`%${filters.city}%`);
+  }
+  if (filters.locality) {
+    conditions.push('(l.locality LIKE ? OR l.city LIKE ? OR l.title LIKE ?)');
+    params.push(`%${filters.locality}%`, `%${filters.locality}%`, `%${filters.locality}%`);
+  }
+  if (filters.minRent !== null) {
+    conditions.push('l.rent >= ?');
+    params.push(filters.minRent);
+  }
+  if (filters.maxRent !== null) {
+    conditions.push('l.rent <= ?');
+    params.push(filters.maxRent);
+  }
+  if (filters.propertyType) {
+    conditions.push('l.property_type = ?');
+    params.push(filters.propertyType);
+  }
+  if (filters.sharingType) {
+    conditions.push('l.sharing_type = ?');
+    params.push(filters.sharingType);
+  }
+  if (filters.genderPreference) {
+    conditions.push('l.gender_preference = ?');
+    params.push(filters.genderPreference);
+  }
+  if (filters.furnishing) {
+    conditions.push('l.furnishing = ?');
+    params.push(filters.furnishing);
+  }
+  if (filters.foodAvailable) {
+    conditions.push('l.food_available = ?');
+    params.push(filters.foodAvailable);
+  }
+  if (filters.amenityIds.length > 0) {
+    const placeholders = filters.amenityIds.map(() => '?').join(',');
+    conditions.push(
+      `l.id IN (
+        SELECT listing_id FROM listing_amenities
+        WHERE amenity_id IN (${placeholders})
+        GROUP BY listing_id
+        HAVING COUNT(DISTINCT amenity_id) = ?
+      )`
+    );
+    params.push(...filters.amenityIds, filters.amenityIds.length);
+  }
+
+  const whereClause = conditions.join(' AND ');
+  const orderBy = SORT_MAP[filters.sort] || SORT_MAP.newest;
+  const page = filters.page;
+  const limit = filters.limit;
+  const offset = (page - 1) * limit;
+
+  const [countRows] = await pool.execute(
+    `SELECT COUNT(*) AS total FROM listings l WHERE ${whereClause}`,
+    params
+  );
+  const total = countRows[0].total;
+
+  // MySQL prepared statements require integer LIMIT/OFFSET literals safely validated above.
+  const [rows] = await pool.execute(
+    `SELECT l.id, l.owner_id, l.title, l.property_type, l.sharing_type,
+       l.gender_preference, l.furnishing, l.food_available,
+       l.rent, l.deposit, l.city, l.locality, l.available_from,
+       l.is_available, l.approval_status, l.created_at,
+       ROUND(AVG(r.rating), 1) AS average_rating,
+       COUNT(DISTINCT r.id) AS review_count
+     FROM listings l
+     LEFT JOIN reviews r ON r.listing_id = l.id
+     WHERE ${whereClause}
+     GROUP BY l.id
+     ORDER BY ${orderBy}
+     LIMIT ${limit} OFFSET ${offset}`,
+    params
+  );
+
+  const enriched = await attachDetails(rows);
+  const items = enriched.map((item) => ({
+    ...item,
+    average_rating: item.average_rating ? Number(item.average_rating) : null,
+    review_count: Number(item.review_count || 0),
+  }));
+
+  return {
+    listings: items,
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages: Math.max(1, Math.ceil(total / limit)),
+    },
+  };
 }
 
 async function findOwnerListings(ownerId) {
@@ -210,6 +324,7 @@ module.exports = {
   getAllAmenities,
   attachDetails,
   findById,
+  searchApprovedListings,
   findOwnerListings,
   createListing,
   updateListing,
