@@ -37,11 +37,11 @@ Status legend: `[x]` Done | `[~]` In Progress | `[ ]` Pending
 - [ ] Run and test end-to-end (needs Node.js & MySQL)
 
 ## Phase 5: Saved Listings, Enquiries, Reviews & Reports
-- [ ] Implement Saved Listings API and Tenant Saved page
-- [ ] Implement Enquiries API and Tenant/Owner Enquiries view
-- [ ] Implement Reviews API and rating/review section on Listing Details
-- [ ] Implement Reports API and report modal on Listing Details
-- [ ] Run and test end-to-end
+- [x] Implement Saved Listings API and Tenant Saved page
+- [x] Implement Enquiries API and Tenant/Owner Enquiries view
+- [x] Implement Reviews API and rating/review section on Listing Details
+- [x] Implement Reports API and report form on Listing Details
+- [ ] Run and test end-to-end (needs Node.js & MySQL)
 
 ## Phase 6: Admin Panel
 - [ ] Implement Admin APIs (stats, listings approval, users toggle, reports)

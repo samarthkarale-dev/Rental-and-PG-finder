@@ -2,6 +2,13 @@
 
 All notable changes are recorded phase by phase.
 
+## Phase 5 — Saved Listings, Enquiries, Reviews & Reports (2026-12-30)
+
+- Backend: added `/api/saved`, `/api/enquiries`, `/api/reviews`, `/api/listings/:id/reviews`, and `/api/reports` with full role and ownership checks.
+- Frontend: added `SavedListingsPage`, `EnquiriesPage` (shared for tenant sent & owner received with inline reply), `ReviewsSection`, and `TenantActionsCard` (save, enquire, report) on `ListingDetailsPage`.
+- Updated `Navbar` and `App` routes for `/saved` and `/enquiries`.
+- Note: runtime testing pending Node.js and MySQL installation.
+
 ## Phase 4 — Search & Filters (2026-12-30)
 
 - Backend: added `searchApprovedListings` (all 9 filters, sorting, pagination) and `getPublicListingById` with `optionalAuth` so owner phone numbers are returned only to logged-in users.
