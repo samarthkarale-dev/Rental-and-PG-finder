@@ -8,6 +8,8 @@ const pool = mysql.createPool({
   user: env.db.user,
   password: env.db.password,
   database: env.db.database,
+  // Needed for local MySQL 8+ caching_sha2_password connections without TLS.
+  allowPublicKeyRetrieval: true,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
