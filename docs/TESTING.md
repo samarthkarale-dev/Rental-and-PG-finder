@@ -1,0 +1,44 @@
+# Testing Plan & Results
+
+Actual results will be filled in strictly after executing each test against the running application.
+
+## Phase 1: Database & Documentation Verification
+
+| ID | Test Case | Expected Result | Actual Result |
+| -- | --------- | --------------- | ------------- |
+| T-01 | Inspect `database/schema.sql` syntax and table relationships | All 9 tables, PKs, FKs, ENUMs, CHECKs, and indexes defined cleanly | Pending MySQL execution (MySQL not on PATH in current shell) |
+| T-02 | Import `database/schema.sql` into MySQL | Creates `rental_pg_finder` with 9 tables and no errors | Untested (MySQL not available in current shell) |
+| T-03 | Import `database/seed.sql` into MySQL | Inserts amenities, 5 users, 10 listings, and sample related records | Untested (MySQL not available in current shell) |
+
+## Phase 2: Authentication (Planned)
+
+| ID | Test Case | Expected Result | Actual Result |
+| -- | --------- | --------------- | ------------- |
+| T-04 | Register new tenant with valid data | `201 Created`, password hashed in DB | Untested |
+| T-05 | Register with duplicate email | `409 Conflict` | Untested |
+| T-06 | Register with `role: "admin"` | `400 Bad Request` | Untested |
+| T-07 | Login with valid credentials | `200 OK` with JWT and user object | Untested |
+| T-08 | Login with wrong password | `401 Unauthorized` | Untested |
+| T-09 | Access `/api/auth/me` without token | `401 Unauthorized` | Untested |
+
+## Phase 3: Listings & Uploads (Planned)
+
+| ID | Test Case | Expected Result | Actual Result |
+| -- | --------- | --------------- | ------------- |
+| T-10 | Owner creates listing | `201 Created` with `approval_status = 'pending'` | Untested |
+| T-11 | Tenant tries to create listing | `403 Forbidden` | Untested |
+| T-12 | Owner tries to edit another owner's listing | `403 Forbidden` | Untested |
+| T-13 | Upload valid JPG/PNG/WebP image under 5 MB | `201 Created`, file saved in `server/uploads/` | Untested |
+| T-14 | Upload invalid file type (e.g., `.txt` or `.exe`) | `400 Bad Request`, rejected by Multer | Untested |
+
+## Phase 4–6: Search, Interactions & Admin (Planned)
+
+| ID | Test Case | Expected Result | Actual Result |
+| -- | --------- | --------------- | ------------- |
+| T-15 | Guest views listing details | Owner phone is hidden (`null`) | Untested |
+| T-16 | Logged-in tenant views listing details | Owner phone is visible | Untested |
+| T-17 | Search returns only approved listings | Pending/rejected listings excluded | Untested |
+| T-18 | Tenant saves and unsaves listing | Appears in `/saved` and removes cleanly | Untested |
+| T-19 | Tenant sends enquiry, owner replies | Reply visible to tenant | Untested |
+| T-20 | Admin approves pending listing | Listing becomes visible in public search | Untested |
+| T-21 | Admin disables user | User can no longer log in | Untested |
